@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahid Abdul Jaafar — Email Copywriter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #FDFAF6;
+      --ink: #2C2416;
+      --muted: #7A6F62;
+      --warm: #F4EDE3;
+      --peach: #F2A57B;
+      --sage: #8FB89A;
+      --blush: #F5C5B0;
+      --yellow: #F7D87C;
+      --radius: 1.2rem;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .nav-name { font-family: 'Lora', serif; font-style: italic; font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .intro { max-width: 760px; margin: 4rem auto 0; padding: 0 2.5rem 5rem; }
+    .hello-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--warm); border-radius: 999px;
+      padding: 0.4rem 1rem; font-size: 0.88rem; font-weight: 600;
+      color: var(--muted); margin-bottom: 2rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .intro-heading {
+      font-family: 'Lora', serif; font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 600; line-height: 1.2; letter-spacing: -0.02em;
+      margin-bottom: 1.8rem; animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .intro-heading em { font-style: italic; color: var(--peach); }
+    .intro-body { font-size: 1.1rem; line-height: 1.85; color: #4A4035; animation: fadeUp 0.6s 0.2s ease both; }
+    .intro-body p + p { margin-top: 1.2rem; }
+    .highlight { background: var(--yellow); border-radius: 4px; padding: 0 4px; }
+    .intro-cta { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+    .btn { padding: 0.8rem 1.8rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: transform 0.18s, background 0.18s; display: inline-block; }
+    .btn-dark { background: var(--ink); color: var(--bg); }
+    .btn-dark:hover { transform: translateY(-2px); background: #3d3426; }
+    .btn-soft { background: var(--warm); color: var(--ink); }
+    .btn-soft:hover { transform: translateY(-2px); background: #ede4d6; }
+
+    .divider { max-width: 760px; margin: 0 auto; padding: 0 2.5rem; border: none; border-top: 1.5px solid #E6DDD2; }
+    .section { max-width: 760px; margin: 0 auto; padding: 4.5rem 2.5rem; }
+    .section-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.2rem; }
+    .section h2 { font-family: 'Lora', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; margin-bottom: 1.5rem; line-height: 1.25; }
+    .section-body { font-size: 1rem; line-height: 1.85; color: #4A4035; }
+    .section-body p + p { margin-top: 1rem; }
+
+    .services-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .service-item { background: var(--warm); border-radius: var(--radius); padding: 1.5rem 1.8rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: transform 0.2s; }
+    .service-item:hover { transform: translateX(6px); }
+    .service-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .service-item h3 { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .service-item p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* Work section */
+    .work-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .work-item {
+      border-left: 3px solid var(--blush);
+      padding-left: 1.5rem;
+    }
+    .work-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .work-item > h3 {
+      font-family: 'Lora', serif; font-size: 1.15rem;
+      font-weight: 600; margin-bottom: 1rem;
+    }
+
+    /* Email card inside work-item */
+    .email-card {
+      background: #fff;
+      border: 1px solid #E6DDD2;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(44,36,22,0.06);
+    }
+    .email-card-header {
+      background: var(--warm);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid #E6DDD2;
+    }
+    .email-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--blush); display: inline-block; flex-shrink: 0;
+    }
+    .email-dot.sage { background: var(--sage); }
+    .email-dot.yellow { background: var(--yellow); }
+    .email-subject {
+      font-size: 0.82rem; font-weight: 700; color: var(--ink);
+      margin-left: 0.2rem; flex: 1;
+    }
+    .email-from {
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .email-body {
+      padding: 1.4rem 1.6rem;
+      font-size: 0.92rem;
+      color: #4A4035;
+      line-height: 1.8;
+    }
+    .email-body p { margin-bottom: 0.6rem; }
+    .email-body p:last-child { margin-bottom: 0; }
+    .email-body a {
+      color: var(--peach);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .email-body a:hover { text-decoration: underline; }
+    .email-signature {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed #E6DDD2;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .work-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .pill { background: var(--warm); border-radius: 999px; padding: 0.25rem 0.8rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .pill.accent { background: var(--yellow); color: var(--ink); }
+
+    .testi-list { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+    .testi-item { background: var(--warm); border-radius: var(--radius); padding: 2rem; position: relative; }
+    .testi-item::before { content: '\201C'; position: absolute; top: 1rem; left: 1.5rem; font-family: 'Lora', serif; font-size: 4rem; line-height: 1; color: var(--blush); }
+    .testi-text { font-family: 'Lora', serif; font-style: italic; font-size: 1rem; line-height: 1.75; color: var(--ink); margin-top: 1.5rem; margin-bottom: 1.2rem; }
+    .testi-person { font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+    .testi-company { font-size: 0.8rem; color: #A09080; }
+
+    .about-grid { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; margin-top: 2rem; }
+    .avatar-wrapper { width: 110px; height: 110px; border-radius: 50%; background: var(--blush); display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .about-text { font-size: 0.95rem; color: #4A4035; line-height: 1.85; }
+    .about-text p + p { margin-top: 0.9rem; }
+
+    .contact-box { background: var(--ink); color: var(--bg); border-radius: calc(var(--radius) * 1.5); padding: 3rem 2.5rem; margin-top: 2rem; text-align: center; }
+    .contact-box h3 { font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; }
+    .contact-box p { font-size: 0.95rem; line-height: 1.75; color: #C4B9AA; margin-bottom: 2rem; max-width: 420px; margin-left: auto; margin-right: auto; }
+    .contact-email { display: inline-block; background: var(--peach); color: var(--ink); padding: 0.85rem 2.2rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: transform 0.18s, opacity 0.18s; }
+    .contact-email:hover { transform: translateY(-2px); opacity: 0.9; }
+    .contact-note { margin-top: 1.2rem; font-size: 0.82rem; color: #6A6055; }
+
+    footer { text-align: center; padding: 2.5rem; font-size: 0.82rem; color: #B0A090; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .intro, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .avatar-wrapper { width: 80px; height: 80px; font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Zahid Abdul Jaafar ✉️</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="intro">
+  <div class="hello-chip">👋 Zahid here</div>
+  <h1 class="intro-heading">
+    I write emails people<br/>
+    <em>actually open.</em>
+  </h1>
+  <div class="intro-body">
+    <p>
+      I help e-commerce brands increase sales through persuasive email marketing.
+    </p>
+  </div>
+  <div class="intro-cta">
+    <p style="width:100%; margin-bottom: 15px;">Need emails that convert readers into customers? Let's talk.</p>
+    <a href="#contact" class="btn btn-dark">📬 Work With Me</a>
+    <a href="#work" class="btn btn-soft">See my work ↓</a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<div class="section" id="services">
+  <div class="section-eyebrow">What I do</div>
+  <h2>The stuff I'm pretty good at</h2>
+  <div class="section-body">
+    <p>I keep my focus tight so every project gets my full attention. Here's where I spend most of my time:</p>
+  </div>
+  <div class="services-list">
+    <div class="service-item">
+      <div class="service-icon">🤝</div>
+      <div>
+        <h3>Welcome Sequences</h3>
+        <p>Your first impression as a brand. I write emails that attract people's attention.</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🚀</div>
+      <div>
+        <h3>Launch Copy</h3>
+        <p>Launch emails designed to build anticipation, create urgency, and encourage customers to take action.</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">🛒</div>
+      <div>
+        <h3>Abandoned Cart Flows</h3>
+        <p>The emails most brands forget about and the ones that quietly bring in revenue when written well.</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon">📰</div>
+      <div>
+        <h3>Weekly Newsletters</h3>
+        <p>Consistent, personality driven newsletters that keep your audience warm between launches.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<div class="section" id="work">
+  <div class="section-eyebrow">Recent work</div>
+  <h2>A few things I've worked on</h2>
+  <div class="section-body">
+    <p>Here are some projects I'm proud of. More details available on request.</p>
+  </div>
+
+  <div class="work-list">
+
+    <!-- Project 1 -->
+    <div class="work-item">
+      <div class="work-label">Project 1</div>
+      <h3>Fueling your body</h3>
+      <div class="email-card">
+        <div class="email-card-header">
+          <span class="email-dot"></span>
+          <span class="email-dot sage"></span>
+          <span class="email-dot yellow"></span>
+          <span class="email-subject">Fueling your body 💪</span>
+          <span class="email-from">Muscle BOY</span>
+        </div>
+        <div class="email-body">
+          <p>Feeling tired all the time?</p>
+          <p>That's exactly why we created Muscle BOY.</p>
+          <p>A simple daily supplement designed to support your energy, focus, and overall wellness without making things complicated.</p>
+          <p>No crazy promises. Just ingredients that actually make sense.</p>
+          <p>👉 Try it here: <a href="https://muscleboy.com" target="_blank">muscleboy.com</a></p>
+          <p>Your body will thank you later.</p>
+          <div class="email-signature">Muscle BOY</div>
+        </div>
+      </div>
+      <div class="work-pills">
+        <span class="pill">Welcome Email</span>
+        <span class="pill accent">E-commerce</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="work-item">
+      <div class="work-label">Project 2</div>
+      <h3>Abandoned Cart Flow</h3>
+      <div class="email-card">
+        <div class="email-card-header">
+          <span class="email-dot"></span>
+          <span class="email-dot sage"></span>
+          <span class="email-dot yellow"></span>
+          <span class="email-subject">Something caught your eye... 👀</span>
+          <span class="email-from">Muscle BOY</span>
+        </div>
+        <div class="email-body">
+          <p>Looks like you left something in your cart 🛒</p>
+          <p>Don't worry, we saved it for you.</p>
+          <p>To make things easier for you, here's a little push:</p>
+          <p>As a new customer, you get <strong>12% off</strong> your first order.</p>
+          <p>👉 Complete your order here: <a href="https://muscleboy.com" target="_blank">muscleboy.com</a></p>
+          <p>You have 5 days to use this offer.</p>
+          <p>Don't miss out on what you picked it might not be around for long.</p>
+          <p>See you soon,</p>
+          <div class="email-signature">Muscle BOY</div>
+        </div>
+      </div>
+      <div class="work-pills">
+        <span class="pill">Abandoned Cart</span>
+        <span class="pill accent">12% Offer</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="work-item">
+      <div class="work-label">Project 3</div>
+      <h3>Weekly Newsletter</h3>
+      <div class="email-card">
+        <div class="email-card-header">
+          <span class="email-dot"></span>
+          <span class="email-dot sage"></span>
+          <span class="email-dot yellow"></span>
+          <span class="email-subject">Quick update 📬</span>
+          <span class="email-from">Muscle BOY</span>
+        </div>
+        <div class="email-body">
+          <p>Here's a quick update from us new products, fresh offers, and a few things we think you might like.</p>
+          <p>We're always working on improving what we offer so you get better value every time.</p>
+          <p>👉 Check what's new here: <a href="https://muscleboy.com" target="_blank">muscleboy.com</a></p>
+          <p>Thanks for staying with us. We appreciate you being part of the journey.</p>
+          <p>See you next week,</p>
+          <div class="email-signature">Muscle BOY</div>
+        </div>
+      </div>
+      <div class="work-pills">
+        <span class="pill">Newsletter</span>
+        <span class="pill accent">Re-engagement</span>
+      </div>
+    </div>
+
+  </div><!-- end .work-list -->
+</div><!-- end #work section -->
+
+<hr class="divider" />
+
+<div class="section" id="testimonials">
+  <div class="section-eyebrow">KIND WORDS</div>
+  <h2>Work Philosophy</h2>
+  <div class="testi-list">
+    <div class="testi-item">
+      <p class="testi-text"><strong>Underpromise. Overdeliver. Always.</strong></p>
+      <div class="testi-person">Zahid</div>
+      <div class="testi-company">Email Copywriter</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<div class="section" id="about">
+  <div class="section-eyebrow">A bit about me</div>
+  <h2>The person behind the emails</h2>
+  <div class="about-grid">
+    <div class="avatar-wrapper">🙋</div>
+    <div class="about-text">
+      <p>Hey, I'm Zahid an email copywriter who writes simple and engaging email copy that helps small businesses connect with customers and increase sales.</p>
+      <p>I work best with founders and small teams who know their product is great but struggle to get that across in their emails. I'll write in your voice, not mine your subscribers will feel like they're hearing from you.</p>
+      <p>Got something you'd like to work on together? I'd love to hear about it.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<div class="section" id="contact">
+  <div class="section-eyebrow">Get in touch</div>
+  <h2>Ready to grow your email revenue?</h2>
+  <div class="section-body">
+    <p>I take on a small number of new clients each month so I can give every project the attention it deserves. If you think we'd be a good fit, just reach out.</p>
+  </div>
+  <div class="contact-box">
+    <h3>Send me an email 👋</h3>
+    <p>Tell me about your brand, what you're working on, and what you need. I'll get back to you within 2 business days.</p>
+    <a href="mailto:zahidabdjaafar@gmail.com" class="contact-email">zahidabdjaafar@gmail.com</a>
+    <div class="contact-note">No pitch decks needed. Just say hello.</div>
+  </div>
+</div>
+
+<footer>
+  Made with ☕ by Zahid Abdul Jaafar · Email Copywriter · Kota Kinabalu<br/>
+  <span style="margin-top:0.4rem; display:inline-block;">© 2026 — All rights reserved</span>
+</footer>
+
+</body>
+</html>
